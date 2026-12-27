@@ -53,6 +53,36 @@ The 20 seeded trials produced **10/20 successes (50%)**: **10/10 near-centre** a
 
 Files: `grasp_trials.csv` has required fields plus group and closing-contact diagnostics; `grasp_height_samples.csv` stores all phase samples; `grasp_failure_diagnostics.csv` captures the two failure modes; `grasp_height_traces.png` compares a real success and failure; `grasp_success_rate.png` compares placement groups; `grasp_summary.json` records rates and version. The run log is `results/task2_demo.txt`. Annotated simulator states are in `results/demo_screenshots/`.
 
+## Results at a glance
+
+| Experiment | Measured result |
+| --- | --- |
+| Task 1 object memory | 25/25 scenario checks passed across five repetitions of each scenario. |
+| Task 2 grasp trials | 10/20 successful (50%); near-centre 10/10, off-centre 0/10. |
+| Task 2 failure diagnostics | One-pad contact then drop; no-pad-contact miss. |
+
+### Cube height during representative trials
+
+The blue trace is a successful lift; the orange trace is a failed offset grasp. The dashed line marks the evaluator's 0.075 m threshold.
+
+![Cube centre height for representative success and failure trials](results/grasp_height_traces.png)
+
+### Success rate by placement
+
+![Grasp success rate for near-centre and off-centre cube placement](results/grasp_success_rate.png)
+
+### Simulation demonstrations
+
+Task 1 shows the mug moved while hidden from the observation and then reappearing at its new position. Task 2 screenshots show a successful centred grasp and a failed offset grasp.
+
+| Task 1: moved unseen | Task 1: reappeared |
+| --- | --- |
+| ![Mug moved while hidden from observation](results/demo_screenshots/task1_hidden_moved.png) | ![Mug reappeared at the shelf](results/demo_screenshots/task1_reappeared.png) |
+
+| Task 2: successful grasp | Task 2: failed grasp |
+| --- | --- |
+| ![Successful centered cube grasp](results/demo_screenshots/task2_success.png) | ![Failed offset cube grasp](results/demo_screenshots/task2_failure.png) |
+
 ## Limitations and interpretation
 
 Task 1 visibility is an experiment-controlled flag, not camera-based perception. The memory has no uncertainty model and can be stale while an object is hidden. Task 2 is a simplified vertical pinch gripper with a single axis of randomized displacement; it does not model full robot arm motion, visual detection, or real hardware. Its threshold is an explicit evaluator rule, while pad contacts help explain outcomes. The recorded zero off-centre success rate follows from the deliberately large horizontal offsets and the narrow gripper reach; it is not a general grasping benchmark.
