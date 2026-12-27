@@ -39,6 +39,24 @@ The images are saved under `results/demo_screenshots/`. They show Task 1 before 
 
 Task 1 saves the final memory JSON and 25 scenario checks. Task 2 runs 20 trials with seed 42, writes every height sample, trial and failure diagnostic CSVs, a JSON summary, and two plots. Run each experiment from its task folder; paths are resolved relative to the files.
 
+### Watch the demos live
+
+Opening `scene.xml` or `gripper.xml` in the MuJoCo viewer only shows a static starting scene. To watch the experiments animate, run these from the project root. Close the first viewer window before starting the second:
+
+```powershell
+cd task1
+python demo_viewer.py
+```
+
+The mug is visible, disappears while hidden, moves to the shelf without updating its remembered position, then reappears. For the grasp sequence:
+
+```powershell
+cd ..\task2
+python demo_viewer.py
+```
+
+The centered cube is grasped and lifted first; the off-centre cube then misses. The terminal prints contact flags and the measured hold threshold for each trial.
+
 ## Task 1: visual memory
 
 `memory.py` gets only the visible-object dictionary. Every update first marks known records invisible, then updates the entries that were actually observed. Hidden objects retain their last observed position and timestamp. `experiment.py` uses MuJoCo ground truth only to move objects and calculate an evaluation error; ground truth is never passed to `memory.py`.
