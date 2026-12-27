@@ -1,0 +1,9 @@
+Task 2 demonstration log (MuJoCo 3.13.0, seeded experiment)
+20 trials: 10 successes / 20 total (50.0%)
+Near-centre: 10 / 10 successes (100.0%)
+Off-centre: 0 / 10 successes (0.0%)
+Representative success: trial 1, both pad contacts at hold, min_hold_z > 0.075 m.
+Representative failure: trial 11, off-centre placement, no pad contacts at hold, cube remains on the table.
+Diagnostic x=0.03 m: one pad contacts at closing; both contacts are gone by hold, cube fails to lift.
+Diagnostic x=0.11 m: no pad contacts during closing or hold, cube stays on table.
+See CSV samples and PNG plots for measured traces and group summary.

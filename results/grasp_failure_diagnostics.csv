@@ -1,0 +1,3 @@
+case,x,y,closing_left_contact,closing_right_contact,left_contact_at_hold,right_contact_at_hold,min_hold_z,success
+one_pad_contact_then_drop,0.03,0.0,False,True,False,False,0.024892244579781776,False
+no_pad_contact,0.11,0.0,False,False,False,False,0.024892244579783836,False

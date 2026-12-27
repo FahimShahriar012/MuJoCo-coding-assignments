@@ -1,0 +1,10 @@
+Task 1 demonstration (trial 1)
+t=0.0 observe: mug, book, bottle
+mug remembered: [-0.2, 0.0, 0.045], visible=True, last_seen=0.0
+t=1.0 observe: book, bottle (mug hidden)
+mug recalled unchanged: [-0.2, 0.0, 0.045], visible=False, last_seen=0.0
+mug moved behind occluder; memory receives no mug position
+mug recalled while hidden: [-0.2, 0.0, 0.045]
+t=3.0 mug reappears at [0.35, 0.0, 0.165]
+mug memory updated: visible=True, last_seen=3.0
+save/reload: all 3 records restored; recall(unknown)=None

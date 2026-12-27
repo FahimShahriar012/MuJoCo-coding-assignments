@@ -1,0 +1,18 @@
+{
+  "trials": 20,
+  "overall_successes": 10,
+  "overall_success_rate_percent": 50.0,
+  "groups": {
+    "near-centre": {
+      "trials": 10,
+      "successes": 10,
+      "rate_percent": 100.0
+    },
+    "off-centre": {
+      "trials": 10,
+      "successes": 0,
+      "rate_percent": 0.0
+    }
+  },
+  "mujoco_version": "3.13.0"
+}

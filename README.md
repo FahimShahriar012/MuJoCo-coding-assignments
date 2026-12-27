@@ -1,1 +1,62 @@
-# MuJoCo-coding-assignments
+# MuJoCo Robotics Practical: Object Memory and Grasp Evaluation
+
+Two small reproducible Python/MuJoCo experiments based on the attached practical guide. No robot hardware, GPU, or learned model is used.
+
+## Setup
+
+**Student name:** Fahim Shahriar
+
+Use Python 3.10 or 3.11. From this folder in PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+The completed runs in `results/` were generated with Python 3.10 and MuJoCo 3.13.0. The guide's example used MuJoCo 4.2.0; this project records the available installed version rather than claiming that version. The XML and Python APIs used here run in the tested environment.
+
+The `.gitignore` excludes virtual environments and Python cache files so they are not included in a repository hand-in.
+
+## Run
+
+```powershell
+cd task1
+python -m unittest -v
+python experiment.py
+cd ..\task2
+python -m unittest -v
+python experiment.py
+```
+
+From the project root, generate annotated screenshots from actual MuJoCo scene/trial states:
+
+```powershell
+python create_demo_screenshots.py
+```
+
+The images are saved under `results/demo_screenshots/`. They show Task 1 before hiding, after the mug moved unseen, and after it reappears, plus Task 2 at a successful hold and a failed offset trial.
+
+Task 1 saves the final memory JSON and 25 scenario checks. Task 2 runs 20 trials with seed 42, writes every height sample, trial and failure diagnostic CSVs, a JSON summary, and two plots. Run each experiment from its task folder; paths are resolved relative to the files.
+
+## Task 1: visual memory
+
+`memory.py` gets only the visible-object dictionary. Every update first marks known records invisible, then updates the entries that were actually observed. Hidden objects retain their last observed position and timestamp. `experiment.py` uses MuJoCo ground truth only to move objects and calculate an evaluation error; ground truth is never passed to `memory.py`.
+
+Five repetitions each cover: all objects visible; mug hidden and unchanged; mug moved while hidden; mug reappearing at its new position; and save/restart/reload. Results are in `results/memory_scenarios.csv`, with one final JSON state in `results/memory.json` and per-trial restart snapshots. `results/task1_demo.txt` is a short console-style demonstration.
+
+## Task 2: grasp evaluation
+
+The gripper follows one fixed settle, descend, close, lift, and hold sequence. Slide commands are joint displacements from the carriage's 0.15 m home position. The cube is never teleported during a trial. A trial succeeds only when every sample in the final 0.4 s hold stays at least 0.05 m above its initial centre height. Contact flags are measured independently at the end of closing and holding.
+
+The 20 seeded trials produced **10/20 successes (50%)**: **10/10 near-centre** and **0/10 off-centre**. The fixed diagnostic sweep records two distinct observed failure signatures: one-pad-only contact during closing (`x=0.03 m`), followed by loss of contact and no lift, and no pad contact at all (`x=0.11 m`), which leaves the cube on the table. These explain the failure mechanisms without changing the 20-trial dataset. The experiment is deterministic for the recorded software/version and seed; small numerical differences may occur with other MuJoCo versions.
+
+Files: `grasp_trials.csv` has required fields plus group and closing-contact diagnostics; `grasp_height_samples.csv` stores all phase samples; `grasp_failure_diagnostics.csv` captures the two failure modes; `grasp_height_traces.png` compares a real success and failure; `grasp_success_rate.png` compares placement groups; `grasp_summary.json` records rates and version. The run log is `results/task2_demo.txt`. Annotated simulator states are in `results/demo_screenshots/`.
+
+## Limitations and interpretation
+
+Task 1 visibility is an experiment-controlled flag, not camera-based perception. The memory has no uncertainty model and can be stale while an object is hidden. Task 2 is a simplified vertical pinch gripper with a single axis of randomized displacement; it does not model full robot arm motion, visual detection, or real hardware. Its threshold is an explicit evaluator rule, while pad contacts help explain outcomes. The recorded zero off-centre success rate follows from the deliberately large horizontal offsets and the narrow gripper reach; it is not a general grasping benchmark.
+
+## AI assistance
+
+AI assistance was used to implement and run the code, tests, experiments, plots, and written analysis. The student should review the code and results and be prepared to explain the observation boundary, success criterion, and limitations.

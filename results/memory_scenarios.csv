@@ -1,0 +1,26 @@
+trial,scenario,object,expected,actual,stored_position,true_position,visible,last_seen,position_error_m,passed
+1,all_visible,all,3 visible records,3 records,,,all true,0.0,,True
+1,hidden_unchanged,mug,"[-0.2, 0.0, 0.045]; invisible; t=0","[-0.2, 0.0, 0.045]; False; t=0.0","[-0.2, 0.0, 0.045]","[-0.2, 0.0, 0.045]",False,0.0,0.0,True
+1,moved_while_hidden,mug,retain last seen; invisible,"[-0.2, 0.0, 0.045]; False; t=0.0","[-0.2, 0.0, 0.045]","[0.35, 0.0, 0.165]",False,0.0,0.562939,True
+1,reappears_after_move,mug,"[0.35, 0.0, 0.165]; visible; t=3","[0.35, 0.0, 0.165]; True; t=3.0","[0.35, 0.0, 0.165]","[0.35, 0.0, 0.165]",True,3.0,0.0,True
+1,restart_reload,all,JSON restored; unknown=None,restored 3 records; unknown=None,,,,,,True
+2,all_visible,all,3 visible records,3 records,,,all true,0.0,,True
+2,hidden_unchanged,mug,"[0.35, 0.0, 0.165]; invisible; t=0","[0.35, 0.0, 0.165]; False; t=0.0","[0.35, 0.0, 0.165]","[0.35, 0.0, 0.165]",False,0.0,0.0,True
+2,moved_while_hidden,mug,retain last seen; invisible,"[0.35, 0.0, 0.165]; False; t=0.0","[0.35, 0.0, 0.165]","[0.35, 0.0, 0.165]",False,0.0,0.0,True
+2,reappears_after_move,mug,"[0.35, 0.0, 0.165]; visible; t=3","[0.35, 0.0, 0.165]; True; t=3.0","[0.35, 0.0, 0.165]","[0.35, 0.0, 0.165]",True,3.0,0.0,True
+2,restart_reload,all,JSON restored; unknown=None,restored 3 records; unknown=None,,,,,,True
+3,all_visible,all,3 visible records,3 records,,,all true,0.0,,True
+3,hidden_unchanged,mug,"[0.35, 0.0, 0.165]; invisible; t=0","[0.35, 0.0, 0.165]; False; t=0.0","[0.35, 0.0, 0.165]","[0.35, 0.0, 0.165]",False,0.0,0.0,True
+3,moved_while_hidden,mug,retain last seen; invisible,"[0.35, 0.0, 0.165]; False; t=0.0","[0.35, 0.0, 0.165]","[0.35, 0.0, 0.165]",False,0.0,0.0,True
+3,reappears_after_move,mug,"[0.35, 0.0, 0.165]; visible; t=3","[0.35, 0.0, 0.165]; True; t=3.0","[0.35, 0.0, 0.165]","[0.35, 0.0, 0.165]",True,3.0,0.0,True
+3,restart_reload,all,JSON restored; unknown=None,restored 3 records; unknown=None,,,,,,True
+4,all_visible,all,3 visible records,3 records,,,all true,0.0,,True
+4,hidden_unchanged,mug,"[0.35, 0.0, 0.165]; invisible; t=0","[0.35, 0.0, 0.165]; False; t=0.0","[0.35, 0.0, 0.165]","[0.35, 0.0, 0.165]",False,0.0,0.0,True
+4,moved_while_hidden,mug,retain last seen; invisible,"[0.35, 0.0, 0.165]; False; t=0.0","[0.35, 0.0, 0.165]","[0.35, 0.0, 0.165]",False,0.0,0.0,True
+4,reappears_after_move,mug,"[0.35, 0.0, 0.165]; visible; t=3","[0.35, 0.0, 0.165]; True; t=3.0","[0.35, 0.0, 0.165]","[0.35, 0.0, 0.165]",True,3.0,0.0,True
+4,restart_reload,all,JSON restored; unknown=None,restored 3 records; unknown=None,,,,,,True
+5,all_visible,all,3 visible records,3 records,,,all true,0.0,,True
+5,hidden_unchanged,mug,"[0.35, 0.0, 0.165]; invisible; t=0","[0.35, 0.0, 0.165]; False; t=0.0","[0.35, 0.0, 0.165]","[0.35, 0.0, 0.165]",False,0.0,0.0,True
+5,moved_while_hidden,mug,retain last seen; invisible,"[0.35, 0.0, 0.165]; False; t=0.0","[0.35, 0.0, 0.165]","[0.35, 0.0, 0.165]",False,0.0,0.0,True
+5,reappears_after_move,mug,"[0.35, 0.0, 0.165]; visible; t=3","[0.35, 0.0, 0.165]; True; t=3.0","[0.35, 0.0, 0.165]","[0.35, 0.0, 0.165]",True,3.0,0.0,True
+5,restart_reload,all,JSON restored; unknown=None,restored 3 records; unknown=None,,,,,,True
