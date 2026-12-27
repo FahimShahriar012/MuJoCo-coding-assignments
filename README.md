@@ -101,6 +101,16 @@ Task 1 shows the mug moved while hidden from the observation and then reappearin
 | --- | --- |
 | ![Successful centered cube grasp](results/demo_screenshots/task2_success.png) | ![Failed offset cube grasp](results/demo_screenshots/task2_failure.png) |
 
+### Live run evidence
+
+These screenshots were captured from the Windows live demos. The Task 1 viewer shows the mug after it reappears at the shelf; its console shows the visible, hidden, moved, and reappeared stages. The Task 2 console records the successful centered trial and failed offset trial with measured contacts and hold heights.
+
+![Task 1 live MuJoCo viewer after the mug reappears](results/live_run_evidence/task1_live_viewer.png)
+
+![Task 1 live demo stage log](results/live_run_evidence/task1_live_console.png)
+
+![Task 2 live demo success and failure results](results/live_run_evidence/task2_live_console.png)
+
 ## Limitations and interpretation
 
 Task 1 visibility is an experiment-controlled flag, not camera-based perception. The memory has no uncertainty model and can be stale while an object is hidden. Task 2 is a simplified vertical pinch gripper with a single axis of randomized displacement; it does not model full robot arm motion, visual detection, or real hardware. Its threshold is an explicit evaluator rule, while pad contacts help explain outcomes. The recorded zero off-centre success rate follows from the deliberately large horizontal offsets and the narrow gripper reach; it is not a general grasping benchmark.
